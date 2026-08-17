@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-08-17T13:59:45Z",
+  "_captured_run_id": "r_c611ca6e9c014f4696563be2a6bd9e51",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC PRINT data=TEST_DS_TP032076_NEW_PREDICTIONS",
+    "NOTE: PROC PRINT completed: 3 observations printed, 3 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

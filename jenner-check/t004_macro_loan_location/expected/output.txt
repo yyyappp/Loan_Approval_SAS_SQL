@@ -1,0 +1,7 @@
+                                           LIST OF LOAN APPLICANTS FROM City
+
+SME_LOAN_ID_NO  LOAN_LOCATION  I_LOAN_APPROVAL_STATUS
+LN201           City           Y
+LN203           City           Y
+LN205           City           Y
+

@@ -1,0 +1,7 @@
+                                                   The FREQ Procedure
+
+                                    Cumulative    Cumulative
+GENDER    Frequency    Percent     Frequency      Percent
+---------------------------------------------------------------
+Female            3     20.00            3        20.00
+Male             12     80.00           15       100.00

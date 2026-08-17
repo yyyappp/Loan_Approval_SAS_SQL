@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-08-17T13:59:30Z",
+  "_captured_run_id": "r_2dfd8f5d99a04a58a54fa0938565218b",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: PROC LOGISTIC data=TRAIN_DS_TP032076_M",
+    "NOTE: Output dataset TRAIN_OUT_DS written with 20 observations.",
+    "NOTE: OUTMODEL dataset TRAIN_DS_TP032076_MODEL written."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
