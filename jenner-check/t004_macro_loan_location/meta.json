@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_macro_loan_location",
+  "source_file": "MYDAP_CODES_TP032076_TEST.sas",
+  "source_blob_sha": "0c86da1a33b24f2081d827a04ae5c834d123db00",
+  "source_commit": "3f5a69ca9fbc3985b8da409366e89347b82c8bc2",
+  "notes": "MACRO_LOAN_LOCATION macro definition and call from the test/scoring script, run against an inline sample of the scored predictions table it filters. One correction applied: the source's WHERE clause quotes &LOAN_LOCATION in single quotes, which does not resolve a macro variable in SAS -- switched to double quotes so the macro's own city filter actually takes effect, matching what the macro clearly intends."
+}

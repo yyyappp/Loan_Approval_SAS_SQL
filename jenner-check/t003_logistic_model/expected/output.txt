@@ -1,0 +1,104 @@
+              The LOGISTIC Procedure               
+                 Model Information                 
+
+Data Set                   WORK.TRAIN_DS_TP032076_M
+Response Variable          LOAN_APPROVAL_STATUS    
+Number of Response Levels  2                       
+Model                      binary logit            
+Optimization Technique     Fisher's scoring        
+
+Number of Observations Read        20
+Number of Observations Used        20
+
+                  Response Profile                  
+  Probability modeled is LOAN_APPROVAL_STATUS='N'   
+
+Ordered Value  LOAN_APPROVAL_STATUS  Total Frequency
+-------------  --------------------  ---------------
+            1  N                                   6
+            2  Y                                  14
+
+                  Class Level Information                   
+
+                                      Design Variables
+Class           Value                                       
+--------------  --------------  --------  --------  --------
+GENDER          Female                 1                    
+                Male                  -1                    
+MARITAL_STATUS  No                     1                    
+                Yes                   -1                    
+FAMILY_MEMBERS  0                      1         0         0
+                1                      0         1         0
+                2                      0         0         1
+                3                     -1        -1        -1
+QUALIFICATION   Graduate               1                    
+                Under_Graduate        -1                    
+EMPLOYMENT      No                     1                    
+                Yes                   -1                    
+LOAN_LOCATION   Rural                  1         0          
+                Semiurban              0         1          
+                Urban                 -1        -1          
+
+      Model Convergence Status      
+
+WARNING: The model did not converge.
+
+                                                                                                                     
+---------------------------------------------------------------------------------------------------------------------
+WARNING: There is possibly a quasi-complete separation of data points. The maximum likelihood estimate may not exist.
+
+Model Fit Statistics
+
+Criterion     Value
+---------  --------
+AIC          39.465
+-2 Log L      9.465
+SC           54.401
+
+                          Analysis of Maximum Likelihood Estimates                          
+
+Parameter                          DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+----------------  ---------  --------  --------  --------------  ---------------  ----------
+Intercept                           1    3.7495          6.9912           0.2876      0.5917
+GENDER            Female            1   -0.5845          3.6171           0.0261      0.8716
+MARITAL_STATUS    No                1   -0.1011          1.4274           0.0050      0.9435
+FAMILY_MEMBERS    0                 1    0.3067          2.5485           0.0145      0.9042
+FAMILY_MEMBERS    1                 1    0.3488          2.9167           0.0143      0.9048
+FAMILY_MEMBERS    2                 1    0.1987          1.6241           0.0150      0.9026
+QUALIFICATION     Graduate          1    0.1224          1.4294           0.0073      0.9318
+EMPLOYMENT        No                1   -0.0917          1.1255           0.0066      0.9351
+CANDIDATE_INCOME                    1    0.0001          0.0010           0.0107      0.9177
+GUARANTEE_INCOME                    1    0.0001          0.0006           0.0318      0.8586
+LOAN_AMOUNT                         1   -0.0029          0.0364           0.0062      0.9370
+LOAN_DURATION                       1   -0.0068          0.0293           0.0547      0.8151
+LOAN_HISTORY                        1   -2.5299          3.4004           0.5535      0.4569
+LOAN_LOCATION     Rural             1    1.5135          2.0619           0.5388      0.4629
+LOAN_LOCATION     Semiurban         1   -0.1673          2.9549           0.0032      0.9548
+
+                                Odds Ratio Estimates                                
+
+                                                          95% Wald Confidence Limits
+Effect                                    Point Estimate                            
+----------------------------------------  --------------  ------------  ------------
+GENDER Female vs Male                              0.311        <0.001      >999.999
+MARITAL_STATUS No vs Yes                           0.817         0.003       219.847
+FAMILY_MEMBERS 0 vs 3                              3.193        <0.001      >999.999
+FAMILY_MEMBERS 1 vs 3                              3.331        <0.001      >999.999
+FAMILY_MEMBERS 2 vs 3                              2.866        <0.001      >999.999
+QUALIFICATION Graduate vs Under_Graduate           1.277         0.005       346.476
+EMPLOYMENT No vs Yes                               0.832         0.010        68.617
+LOAN_LOCATION Rural vs Urban                      17.456         0.177      >999.999
+LOAN_LOCATION Semiurban vs Urban                   3.251        <0.001      >999.999
+CANDIDATE_INCOME                                   1.000         0.998         1.002
+GUARANTEE_INCOME                                   1.000         0.999         1.001
+LOAN_AMOUNT                                        0.997         0.929         1.071
+LOAN_DURATION                                      0.993         0.938         1.052
+LOAN_HISTORY                                       0.080        <0.001        62.480
+
+Association of Predicted Probabilities and Observed Responses
+
+Percent Concordant     100.0  Somers' D     1.000
+Percent Discordant       0.0  Gamma         1.000
+Percent Tied             0.0  Tau-a         0.442
+Pairs                     84  c             1.000
+

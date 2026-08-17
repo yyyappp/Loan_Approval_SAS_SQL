@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_logistic_model",
+  "source_file": "MYDAP_CODES_TP032076.sas",
+  "source_blob_sha": "de4ea91f62ec397d1db4e9504eca8b935eb46446",
+  "source_commit": "3f5a69ca9fbc3985b8da409366e89347b82c8bc2",
+  "notes": "PROC LOGISTIC model build (CLASS + MODEL + OUTPUT statements, unmodified) from the training script; LIB32076 external libname replaced with a small inline sample carrying the same CLASS/MODEL variables so the model actually fits."
+}

@@ -1,0 +1,67 @@
+/* Adapted from MYDAP_CODES_TP032076.sas — the PROC LOGISTIC model build
+   (LIB32076.TRAIN_DS_TP032076_M -> LIB32076.TRAIN_DS_TP032076_MODEL).
+   Original reads the cleaned training table via an external LIBNAME; here
+   a small inline sample with the same CLASS/MODEL variables (GENDER,
+   MARITAL_STATUS, FAMILY_MEMBERS, QUALIFICATION, EMPLOYMENT,
+   CANDIDATE_INCOME, GUARANTEE_INCOME, LOAN_AMOUNT, LOAN_DURATION,
+   LOAN_HISTORY, LOAN_LOCATION -> LOAN_APPROVAL_STATUS) exercises the same
+   PROC LOGISTIC statement unmodified. */
+
+DATA TRAIN_DS_TP032076_M;
+INPUT SME_LOAN_ID_NO $ GENDER $ MARITAL_STATUS $ FAMILY_MEMBERS $
+      QUALIFICATION $ EMPLOYMENT $ CANDIDATE_INCOME GUARANTEE_INCOME
+      LOAN_AMOUNT LOAN_DURATION LOAN_HISTORY LOAN_LOCATION $
+      LOAN_APPROVAL_STATUS $;
+DATALINES;
+LN001 Male   Yes 1 Graduate       No  5849 0    128 360 1 Urban     Y
+LN002 Male   Yes 1 Graduate       No  4583 1508 128 360 1 Rural     N
+LN003 Male   Yes 0 Graduate       Yes 3000 0    66  360 1 Urban     Y
+LN004 Male   Yes 0 Under_Graduate No  2583 2358 120 360 1 Urban     Y
+LN005 Male   No  0 Graduate       No  6000 0    141 360 1 Urban     Y
+LN006 Male   Yes 2 Graduate       Yes 5417 4196 267 360 1 Urban     Y
+LN007 Male   Yes 0 Under_Graduate No  2333 1516 95  360 1 Urban     Y
+LN008 Male   Yes 3 Graduate       No  3036 2504 158 360 0 Semiurban N
+LN009 Male   Yes 2 Graduate       No  4006 1526 168 360 1 Urban     Y
+LN010 Male   Yes 1 Graduate       No  12841 10968 349 360 1 Semiurban N
+LN011 Male   Yes 2 Graduate       No  3200 700  70  360 1 Urban     Y
+LN012 Male   Yes 2 Graduate       Yes 2500 1840 109 360 1 Urban     Y
+LN013 Male   No  0 Graduate       No  3073 8106 200 360 1 Urban     Y
+LN014 Male   Yes 2 Graduate       No  1853 2840 114 360 1 Rural     N
+LN015 Female No  0 Graduate       No  1299 1086 17  120 1 Urban     Y
+LN016 Male   No  0 Graduate       No  4950 0    125 360 1 Urban     Y
+LN017 Male   No  0 Under_Graduate No  3596 0    100 240 1 Urban     Y
+LN018 Male   Yes 0 Graduate       No  3510 0    76  360 0 Urban     N
+LN019 Male   Yes 1 Under_Graduate No  4887 0    133 360 1 Rural     N
+LN020 Male   Yes 2 Graduate       Yes 2071 754  94  480 1 Semiurban Y
+;
+RUN;
+
+/* IMPLEMENT LOGISTIC REGRESSION MODEL */
+PROC LOGISTIC DATA=TRAIN_DS_TP032076_M OUTMODEL=TRAIN_DS_TP032076_MODEL;
+/* CATEGORICAL VARIABLES */
+CLASS
+GENDER
+MARITAL_STATUS
+FAMILY_MEMBERS
+QUALIFICATION
+EMPLOYMENT
+LOAN_LOCATION;
+
+/* DEPENDENT VARIABLE */
+MODEL LOAN_APPROVAL_STATUS =
+/* INDEPENDENT VARIABLES */
+GENDER
+MARITAL_STATUS
+FAMILY_MEMBERS
+QUALIFICATION
+EMPLOYMENT
+CANDIDATE_INCOME
+GUARANTEE_INCOME
+LOAN_AMOUNT
+LOAN_DURATION
+LOAN_HISTORY
+LOAN_LOCATION;
+
+/* PREDICTED PROBABILITY */
+OUTPUT OUT=TRAIN_OUT_DS P = PRED_PROB;
+RUN;
